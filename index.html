@@ -154,7 +154,7 @@ footer{border-top:1px solid rgba(42,94,168,.5);padding:30px 0 44px;color:var(--d
 <p class="en">The map is drawn by the game from data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL licence) and INSEE. The derived data used by the game is <a href="https://github.com/jerome1673/donnees-osm-odbl">published here</a> under the ODbL licence.</p></div></section>
 </main>
 <footer><div class="w"><p><a href="https://jerome1673.github.io/confidentialite-hexagon/"><span class="fr">Politique de confidentialité</span><span class="en">Privacy policy</span></a> · <a href="mailto:jdwcreation@outlook.fr">jdwcreation@outlook.fr</a></p>
-<p id="visites" hidden><span class="fr">Visites du site : <strong id="nb-visites"></strong></span><span class="en">Site visits: <strong id="nb-visites-en"></strong></span></p>
+<p id="visites" hidden><span class="fr">Visiteurs uniques : <strong id="nb-visites"></strong></span><span class="en">Unique visitors: <strong id="nb-visites-en"></strong></span><span id="vues" hidden> · <span class="fr">Visites cumulées : <strong id="nb-vues"></strong> (depuis le 12 décembre 2026)</span><span class="en">Total visits: <strong id="nb-vues-en"></strong> (since 12 December 2026)</span></span></p>
 <p>© Hexagon Logistics Tycoon</p></div></footer>
 <script>
   (function () {
@@ -180,6 +180,14 @@ footer{border-top:1px solid rgba(42,94,168,.5);padding:30px 0 44px;color:var(--d
         document.getElementById('nb-visites').textContent = d.count;
         document.getElementById('nb-visites-en').textContent = d.count;
         document.getElementById('visites').hidden = false;
+      }).catch(function () {});
+      // les visites cumulées : chaque page ouverte compte une fois (compteur Abacus, sans compte ni cookie) ; reste caché si le service ne répond pas
+      fetch('https://abacus.jasoncameron.dev/hit/hexagon-logistics-tycoon/visites').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d || typeof d.value !== 'number') return;
+        var n = d.value.toLocaleString(document.documentElement.getAttribute('lang') === 'en' ? 'en-GB' : 'fr-FR');
+        document.getElementById('nb-vues').textContent = n;
+        document.getElementById('nb-vues-en').textContent = n;
+        document.getElementById('vues').hidden = false;
       }).catch(function () {});
     } catch (e) {}
   })();
